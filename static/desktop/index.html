@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survival Chess: Tartan Grid</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="sidebar">
+        <h1>Tartan Grid</h1>
+        <p id="status">Loading...</p>
+        <p>Move: <span id="move-count">0</span></p>
+        <div class="ai-controls">
+            <label>AI Depth: <span id="depth-val">2</span></label>
+            <input type="range" id="select-depth" min="1" max="8" value="2">
+            <p class="ai-warning">Caution: Depths > 4 take significantly longer and may use 100% of available CPU cores.</p>
+        </div>
+        <button id="btn-restart">New Game</button>
+        <button id="btn-ai">AI Move</button>
+        <div class="designer">
+            Game Rules designed by Vadrya Pokshtya
+        </div>
+    </div>
+
+    <div class="board-container">
+        <div id="board" class="board"></div>
+    </div>
+</div>
+
+<dialog id="promo-dialog">
+    <h3>Choose Promotion</h3>
+    <div class="promo-options">
+        <button data-piece="Q" data-label="Queen">Queen</button>
+        <button data-piece="R" data-label="Rook">Rook</button>
+        <button data-piece="B" data-label="Bishop">Bishop</button>
+        <button data-piece="N" data-label="Knight">Knight</button>
+        <button data-piece="K" data-label="King">King</button>
+    </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+body {
+    font-family: sans-serif;
+    background-color: #2c3e50;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+.container {
+    display: flex;
+    gap: 40px;
+}
+.sidebar {
+    width: 200px;
+}
+button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    background-color: #34495e;
+    color: white;
+    border: 1px solid #7f8c8d;
+    border-radius: 4px;
+    width: 100%;
+}
+button:hover { background-color: #45627e; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 60px);
+    grid-template-rows: repeat(8, 60px);
+    border: 4px solid #1a252f;
+    position: relative; /* 允许棋子绝对定位 */
+}
+.square {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+/* 棋子基础样式 */
+.piece {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none; /* 点击事件交给下层的 square */
+    z-index: 10;
+}
+
+/* 升变动画 */
+@keyframes promote-pop {
+    0% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.4); filter: brightness(2) drop-shadow(0 0 10px gold); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+.promoting {
+    animation: promote-pop 0.6s ease-out;
+    z-index: 20;
+}
+
+.light { background-color: #ecf0f1; color: #000; }
+
+.dark { background-color: #bdc3c7; color: #000; }
+
+.piece-W { 
+    color: #3498db; 
+    text-shadow: 0 0 2px #fff, 1px 1px 3px rgba(0,0,0,0.5); 
+}
+.piece-B { 
+    color: #e74c3c; 
+    text-shadow: 0 0 2px #fff, 1px 1px 3px rgba(0,0,0,0.5); 
+}
+
+/* 状态文字颜色 */
+.turn-W { color: #3498db; font-weight: bold; }
+.turn-B { color: #e74c3c; font-weight: bold; }
+
+.designer {
+    margin-top: 20px;
+    font-size: 0.8em;
+    color: #95a5a6;
+    border-top: 1px solid #7f8c8d;
+    padding-top: 10px;
+}
+
+.highlight { background-color: #f1c40f !important; }
+.selected { background-color: #e67e22 !important; }
+.capture-hint { background-color: #e74c3c !important; }
+
+/* 新增：可移动棋子提示 */
+.can-move-hint {
+    box-shadow: inset 0 0 0 4px #3498db;
+}
+
+.must-capture-hint {
+    box-shadow: inset 0 0 0 4px #e74c3c;
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: inset 0 0 0 4px #e74c3c; }
+    50% { box-shadow: inset 0 0 0 8px #e74c3c; }
+    100% { box-shadow: inset 0 0 0 4px #e74c3c; }
+}
+
+dialog {
+    background: #ecf0f1;
+    border: none;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+.promo-options button {
+    width: auto;
+    font-size: 16px;
+    margin: 5px;
+    background-color: #3498db;
+}

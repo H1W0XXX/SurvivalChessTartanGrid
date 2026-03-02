@@ -1,0 +1,29 @@
+# Go Specific
+go.work
+go.work.sum
+*.test
+*.prof
+
+# Binaries
+*.exe
+build.ps1
+main
+survivalchess
+survivalchess-mac-arm64
+*.bin
+*.out
+
+# IDEs
+.idea/
+.vscode/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# Documentation & Logs
+*.txt
+*.log
+
+# Dependencies (if any)
+vendor/
